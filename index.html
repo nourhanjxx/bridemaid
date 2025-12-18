@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will You Be My Bridesmaid?</title>
+
+  <!-- Cute elegant fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #F6EBEC;
+      --paper: #FFFDF8;
+      --text: #2A2322;
+      --muted: rgba(42,35,34,.70);
+
+      /* ✅ Colors extracted from your invitation circles */
+      --c1: #FEF6F6;
+      --c2: #FEE1EA;
+      --c3: #FFC8DA;
+      --c4: #F6CCD9;
+      --c5: #E1A5B7;
+
+      --rose: #B88E7F;
+      --radius: 26px;
+      --shadow: 0 14px 45px rgba(0,0,0,.10);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 10%, rgba(255,200,218,.35), transparent 55%),
+        radial-gradient(900px 500px at 80% 20%, rgba(246,204,217,.40), transparent 55%),
+        radial-gradient(900px 520px at 55% 92%, rgba(225,165,183,.25), transparent 55%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* floating hearts (simple + cute) */
+    .float-layer{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      opacity:.55;
+      animation: driftUp linear infinite, sway ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.10));
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width:8px; height:12px;
+      background: rgba(255,200,218,.95);
+      border-radius: 8px 8px 0 0;
+      top:2px; left:3px;
+      transform: rotate(-45deg);
+      transform-origin: 0 100%;
+    }
+    .heart::after{
+      left:auto; right:3px;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%;
+      background: rgba(246,204,217,.95);
+    }
+    @keyframes driftUp{
+      from{ transform: translateY(110vh) scale(var(--s,1)); }
+      to{ transform: translateY(-20vh) scale(var(--s,1)); }
+    }
+    @keyframes sway{
+      0%,100%{ margin-left:0px; }
+      50%{ margin-left:18px; }
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 26px 16px 60px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      overflow:hidden;
+    }
+
+    /* Hero */
+    .hero{
+      padding: 34px 26px 26px;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.45);
+      border: 1px solid rgba(255,255,255,.65);
+      font-size: 13px;
+      color: rgba(42,35,34,.82);
+      margin-bottom: 14px;
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background: var(--c5);
+      box-shadow: 0 0 0 6px rgba(225,165,183,.18);
+    }
+
+    h1{
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.05;
+      letter-spacing: -0.4px;
+    }
+    h1 .script{
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      color: var(--rose);
+      font-size: 1.2em;
+      margin-left: 6px;
+      display:inline-block;
+      transform: translateY(4px);
+    }
+
+    .date{
+      margin-top: 12px;
+      font-family: "Great Vibes", cursive;
+      font-size: 38px;
+      color: rgba(42,35,34,.85);
+    }
+
+    .copy{
+      margin: 16px 0 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(42,35,34,.82);
+      max-width: 56ch;
+    }
+
+    .cta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 20px;
+    }
+    button{
+      border:0;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform .15s ease, box-shadow .15s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    button:active{ transform: translateY(1px); }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--c3), var(--c4));
+      box-shadow: 0 12px 26px rgba(255,200,218,.35);
+      color: var(--text);
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.75);
+      color: rgba(42,35,34,.85);
+    }
+
+    .note{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Sections */
+    section{ margin-top: 18px; }
+    .section{
+      padding: 22px 20px;
+    }
+    h2{
+      margin: 0 0 10px;
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+    }
+    h2 em{
+      font-family: "Great Vibes", cursive;
+      font-style: normal;
+      font-size: 1.35em;
+      color: var(--rose);
+      margin-left: 6px;
+    }
+    p{
+      margin: 0;
+      color: rgba(42,35,34,.80);
+      line-height:1.65;
+      font-size: 14px;
+    }
+
+    /* ✅ Colors as circles */
+    .circles{
+      display:flex;
+      gap: 14px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+      align-items:center;
+    }
+    .circle{
+      width: 70px; height: 70px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.04);
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+      transform: translateY(0);
+      transition: transform .18s ease;
+    }
+    .circle:hover{ transform: translateY(-2px); }
+
+    /* ✅ Vibe image only */
+    .vibe-img{
+      margin-top: 14px;
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.78);
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+      background: rgba(255,255,255,.5);
+    }
+    .vibe-img img{
+      width:100%;
+      height:auto;
+      display:block;
+      object-fit: cover;
+    }
+
+    /* Modal (simple) */
+    .backdrop{
+      position:fixed; inset:0;
+      background: rgba(25,16,15,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index:20;
+    }
+    .modal{
+      width:min(520px, 100%);
+      border-radius: 28px;
+      background: rgba(255,255,255,.95);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: 0 22px 70px rgba(0,0,0,.25);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .modal-top{
+      display:flex; justify-content:space-between; gap:10px;
+      align-items:flex-start;
+      margin-bottom: 10px;
+    }
+    .modal h3{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size: 22px;
+    }
+    .close{
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(0,0,0,.06);
+      padding: 10px 12px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-top: 12px;
+    }
+    label{ font-size: 12px; color: rgba(42,35,34,.70); }
+    input, textarea{
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,.08);
+      padding: 12px 12px;
+      font-size: 14px;
+      outline:none;
+      background: rgba(255,255,255,.95);
+    }
+    .modal-actions{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 14px;
+    }
+    .modal-actions button{ flex:1; justify-content:center; }
+
+    footer{
+      margin-top: 16px;
+      text-align:center;
+      color: rgba(42,35,34,.62);
+      font-size: 12px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="card hero">
+      <div class="kicker"><span class="dot"></span>One tiny question for my favorite girls 💗</div>
+
+      <h1>Will you be my <span class="script">Bridesmaid</span>?</h1>
+      <div class="date">24th January</div>
+
+      <p class="copy">
+        I’m marrying the man of my dreams… but I can’t imagine doing it without you by my side.<br><br>
+        Please say yes to being my bridesmaid ✨
+      </p>
+
+      <div class="cta">
+        <button class="btn-primary" id="yesBtn">Yes! Of course 🥹 →</button>
+      </div>
+
+      <div class="note">P.S. Click “Yes” for a cute little surprise 🎀</div>
+    </div>
+
+    <section class="card section">
+      <h2>The <em>Colors</em></h2>
+      <p>Soft blush shades from our theme 💕</p>
+
+      <div class="circles" aria-label="Color palette circles">
+        <div class="circle" style="background: var(--c1)"></div>
+        <div class="circle" style="background: var(--c2)"></div>
+        <div class="circle" style="background: var(--c3)"></div>
+        <div class="circle" style="background: var(--c4)"></div>
+        <div class="circle" style="background: var(--c5)"></div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>The <em>Vibe</em></h2>
+      <p>Soft pinks, romantic florals, and the cutest getting-ready moments ✨</p>
+
+      <div class="vibe-img">
+        <!-- ✅ Put your moodboard/left image in the folder and name it vibe.jpg -->
+        <img src="colors.jpg" alt="Bridesmaids vibe image">
+      </div>
+    </section>
+
+    <footer>I CAN’T SAY “I DO” WITHOUT YOU! 💗</footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <h3>YAYYY 💕</h3>
+          <p style="margin:6px 0 0; color: rgba(42,35,34,.70); font-size:13px; line-height:1.45;">
+            Write a quick note (optional) and copy it to send me.
+          </p>
+        </div>
+        <button class="close" id="closeBtn">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" placeholder="e.g., Sara" />
+      </div>
+      <div class="field">
+        <label for="note">Your note</label>
+        <textarea id="note" rows="4" placeholder="Of course YES!! I’m so happy for you 😭💗"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-ghost" id="copyYes">Copy response ✨</button>
+        <button class="btn-primary" id="confirmYes">Confirm YES 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // floating hearts
+    const layer = document.getElementById("floatLayer");
+    const count = 14;
+    const rand = (a,b)=> Math.random()*(b-a)+a;
+
+    for(let i=0;i<count;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.left = rand(0,100) + "vw";
+      h.style.setProperty("--s", rand(.85, 1.6));
+      const dur = rand(11, 18);
+      const delay = rand(0, 8);
+      h.style.animationDuration = `${dur}s, ${rand(2.5, 4.5)}s`;
+      h.style.animationDelay = `${delay}s, ${rand(0, 1)}s`;
+      layer.appendChild(h);
+    }
+
+    // modal
+    const backdrop = document.getElementById("backdrop");
+    const openModal = ()=> backdrop.style.display="flex";
+    const closeModal = ()=> backdrop.style.display="none";
+    document.getElementById("yesBtn").addEventListener("click", openModal);
+    document.getElementById("closeBtn").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e)=>{ if(e.target === backdrop) closeModal(); });
+
+    // copy whatsapp
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch{
+        const ta=document.createElement("textarea");
+        ta.value=text; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async ()=>{
+      const msg =
+`Hii 🥹💗
+Will you be my bridesmaid?
+
+I’m marrying the man of my dreams… but I can’t imagine doing it without you by my side.
+Please say yes 😭🎀
+
+24th January ✨`;
+      await copyText(msg);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied! 💕";
+      setTimeout(()=> btn.textContent = "Copy WhatsApp message 💬", 1600);
+    });
+
+    document.getElementById("copyYes").addEventListener("click", async ()=>{
+      const name = document.getElementById("name").value.trim() || "Bridesmaid";
+      const note = document.getElementById("note").value.trim() || "Of course YES!! I’m so happy for you 😭💗";
+      await copyText(`${name} says YES! 🎀💗\n\n${note}`);
+      const btn = document.getElementById("copyYes");
+      btn.textContent = "Copied! ✨";
+      setTimeout(()=> btn.textContent = "Copy response ✨", 1400);
+    });
+
+    document.getElementById("confirmYes").addEventListener("click", ()=>{
+      const btn = document.getElementById("confirmYes");
+      btn.textContent = "YAY!! 💗";
+      setTimeout(()=>{ btn.textContent="Confirm YES 🎉"; closeModal(); }, 1000);
+    });
+  </script>
+</body>
+</html>
