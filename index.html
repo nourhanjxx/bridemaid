@@ -17,7 +17,7 @@
       --text: #2A2322;
       --muted: rgba(42,35,34,.70);
 
-      /* ✅ Colors extracted from your invitation circles */
+      /* Colors from your invitation circles */
       --c1: #FEF6F6;
       --c2: #FEE1EA;
       --c3: #FFC8DA;
@@ -42,7 +42,7 @@
       overflow-x:hidden;
     }
 
-    /* floating hearts (simple + cute) */
+    /* floating hearts */
     .float-layer{
       position:fixed; inset:0;
       pointer-events:none;
@@ -160,7 +160,7 @@
       flex-wrap:wrap;
       margin-top: 20px;
     }
-    button{
+    button, .btnlink{
       border:0;
       cursor:pointer;
       border-radius: 999px;
@@ -170,9 +170,13 @@
       transition: transform .15s ease, box-shadow .15s ease;
       display:inline-flex;
       align-items:center;
+      justify-content:center;
       gap:10px;
+      text-decoration:none;
+      user-select:none;
     }
-    button:active{ transform: translateY(1px); }
+    button:active, .btnlink:active{ transform: translateY(1px); }
+
     .btn-primary{
       background: linear-gradient(135deg, var(--c3), var(--c4));
       box-shadow: 0 12px 26px rgba(255,200,218,.35);
@@ -182,6 +186,11 @@
       background: rgba(255,255,255,.55);
       border: 1px solid rgba(255,255,255,.75);
       color: rgba(42,35,34,.85);
+    }
+    .btn-whatsapp{
+      background: linear-gradient(135deg, rgba(37,211,102,.20), rgba(37,211,102,.10));
+      border: 1px solid rgba(37,211,102,.30);
+      color: rgba(42,35,34,.88);
     }
 
     .note{
@@ -214,7 +223,7 @@
       font-size: 14px;
     }
 
-    /* ✅ Colors as circles */
+    /* Colors as circles */
     .circles{
       display:flex;
       gap: 14px;
@@ -232,7 +241,7 @@
     }
     .circle:hover{ transform: translateY(-2px); }
 
-    /* ✅ Vibe image only */
+    /* Vibe image only */
     .vibe-img{
       margin-top: 14px;
       border-radius: 22px;
@@ -248,7 +257,7 @@
       object-fit: cover;
     }
 
-    /* Modal (simple) */
+    /* Modal */
     .backdrop{
       position:fixed; inset:0;
       background: rgba(25,16,15,.55);
@@ -259,7 +268,7 @@
       z-index:20;
     }
     .modal{
-      width:min(520px, 100%);
+      width:min(560px, 100%);
       border-radius: 28px;
       background: rgba(255,255,255,.95);
       border: 1px solid rgba(255,255,255,.85);
@@ -301,7 +310,14 @@
       display:flex; gap:10px; flex-wrap:wrap;
       margin-top: 14px;
     }
-    .modal-actions button{ flex:1; justify-content:center; }
+    .modal-actions button, .modal-actions .btnlink{ flex:1; }
+
+    .minihelp{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
 
     footer{
       margin-top: 16px;
@@ -332,7 +348,7 @@
         <button class="btn-primary" id="yesBtn">Yes! Of course 🥹 →</button>
       </div>
 
-      <div class="note">P.S. Click “Yes” for a cute little surprise 🎀</div>
+      <div class="note">P.S. After “Confirm YES”, you’ll be able to send your note to me on WhatsApp 🎀</div>
     </div>
 
     <section class="card section">
@@ -353,7 +369,7 @@
       <p>Soft pinks, romantic florals, and the cutest getting-ready moments ✨</p>
 
       <div class="vibe-img">
-        <!-- ✅ Put your moodboard/left image in the folder and name it vibe.jpg -->
+        <!-- Put your moodboard/left image in the folder and name it vibe.jpg -->
         <img src="colors.jpg" alt="Bridesmaids vibe image">
       </div>
     </section>
@@ -361,17 +377,17 @@
     <footer>I CAN’T SAY “I DO” WITHOUT YOU! 💗</footer>
   </div>
 
-  <!-- Modal -->
-  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
+  <!-- Modal 1: write a note -->
+  <div class="backdrop" id="noteBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-top">
         <div>
           <h3>YAYYY 💕</h3>
           <p style="margin:6px 0 0; color: rgba(42,35,34,.70); font-size:13px; line-height:1.45;">
-            Write a quick note (optional) and copy it to send me.
+            Write a quick note (optional). Then tap “Confirm YES”.
           </p>
         </div>
-        <button class="close" id="closeBtn">✕</button>
+        <button class="close" id="closeNote">✕</button>
       </div>
 
       <div class="field">
@@ -384,14 +400,48 @@
       </div>
 
       <div class="modal-actions">
-        <button class="btn-ghost" id="copyYes">Copy response ✨</button>
         <button class="btn-primary" id="confirmYes">Confirm YES 🎉</button>
+      </div>
+
+      <div class="minihelp">
+        (This website can’t send messages automatically — WhatsApp will open with your message pre-filled, and you press Send.)
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: WhatsApp send -->
+  <div class="backdrop" id="waBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <h3>Send it on WhatsApp 💗</h3>
+          <p style="margin:6px 0 0; color: rgba(42,35,34,.70); font-size:13px; line-height:1.45;">
+            Tap the button below — WhatsApp will open with your message ready.
+          </p>
+        </div>
+        <button class="close" id="closeWa">✕</button>
+      </div>
+
+      <div class="field">
+        <label>Preview</label>
+        <textarea id="waPreview" rows="5" readonly></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btnlink btn-whatsapp" id="waSendBtn" href="#" target="_blank" rel="noopener">
+          Open WhatsApp & Send ✅
+        </a>
+        <button class="btn-ghost" id="waBackBtn">Back</button>
+      </div>
+
+      <div class="minihelp">
+        If WhatsApp Web opens on desktop, it will still work. On phone, it will open the app.
       </div>
     </div>
   </div>
 
   <script>
-    // floating hearts
+    // ===== Floating hearts =====
     const layer = document.getElementById("floatLayer");
     const count = 14;
     const rand = (a,b)=> Math.random()*(b-a)+a;
@@ -408,15 +458,7 @@
       layer.appendChild(h);
     }
 
-    // modal
-    const backdrop = document.getElementById("backdrop");
-    const openModal = ()=> backdrop.style.display="flex";
-    const closeModal = ()=> backdrop.style.display="none";
-    document.getElementById("yesBtn").addEventListener("click", openModal);
-    document.getElementById("closeBtn").addEventListener("click", closeModal);
-    backdrop.addEventListener("click", (e)=>{ if(e.target === backdrop) closeModal(); });
-
-    // copy whatsapp
+    // ===== Helpers =====
     async function copyText(text){
       try{
         await navigator.clipboard.writeText(text);
@@ -428,6 +470,68 @@
       }
     }
 
+    function encodeWhatsAppText(text){
+      // encodeURIComponent handles emojis + newlines
+      return encodeURIComponent(text);
+    }
+
+    // Your WhatsApp number (E.164). wa.me requires digits only.
+    const WHATSAPP_NUMBER_DIGITS_ONLY = "201140202114";
+
+    function buildWhatsAppLink(message){
+      // Using wa.me for best compatibility
+      return `https://wa.me/${WHATSAPP_NUMBER_DIGITS_ONLY}?text=${encodeWhatsAppText(message)}`;
+    }
+
+    function buildFinalMessage(){
+      const name = document.getElementById("name").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      const who = name ? name : "Bridesmaid";
+      const msg = note ? note : "Of course YES!! I’m so happy for you 😭💗";
+
+      return `${who} says YES! 🎀💗\n\n${msg}`;
+    }
+
+    // ===== Modals =====
+    const noteBackdrop = document.getElementById("noteBackdrop");
+    const waBackdrop   = document.getElementById("waBackdrop");
+
+    const open = (el)=> el.style.display="flex";
+    const close = (el)=> el.style.display="none";
+
+    // open first modal
+    document.getElementById("yesBtn").addEventListener("click", ()=> open(noteBackdrop));
+
+    // close handlers
+    document.getElementById("closeNote").addEventListener("click", ()=> close(noteBackdrop));
+    document.getElementById("closeWa").addEventListener("click", ()=> close(waBackdrop));
+
+    noteBackdrop.addEventListener("click", (e)=>{ if(e.target === noteBackdrop) close(noteBackdrop); });
+    waBackdrop.addEventListener("click", (e)=>{ if(e.target === waBackdrop) close(waBackdrop); });
+
+    // confirm yes => open second modal with WhatsApp link
+    document.getElementById("confirmYes").addEventListener("click", ()=>{
+      const finalMessage = buildFinalMessage();
+      const waLink = buildWhatsAppLink(finalMessage);
+
+      // fill preview + link
+      document.getElementById("waPreview").value = finalMessage;
+      const waBtn = document.getElementById("waSendBtn");
+      waBtn.href = waLink;
+
+      // move to modal 2
+      close(noteBackdrop);
+      open(waBackdrop);
+    });
+
+    // back button to edit note
+    document.getElementById("waBackBtn").addEventListener("click", ()=>{
+      close(waBackdrop);
+      open(noteBackdrop);
+    });
+
+    // copy WhatsApp message (main page)
     document.getElementById("copyBtn").addEventListener("click", async ()=>{
       const msg =
 `Hii 🥹💗
@@ -441,21 +545,6 @@ Please say yes 😭🎀
       const btn = document.getElementById("copyBtn");
       btn.textContent = "Copied! 💕";
       setTimeout(()=> btn.textContent = "Copy WhatsApp message 💬", 1600);
-    });
-
-    document.getElementById("copyYes").addEventListener("click", async ()=>{
-      const name = document.getElementById("name").value.trim() || "Bridesmaid";
-      const note = document.getElementById("note").value.trim() || "Of course YES!! I’m so happy for you 😭💗";
-      await copyText(`${name} says YES! 🎀💗\n\n${note}`);
-      const btn = document.getElementById("copyYes");
-      btn.textContent = "Copied! ✨";
-      setTimeout(()=> btn.textContent = "Copy response ✨", 1400);
-    });
-
-    document.getElementById("confirmYes").addEventListener("click", ()=>{
-      const btn = document.getElementById("confirmYes");
-      btn.textContent = "YAY!! 💗";
-      setTimeout(()=>{ btn.textContent="Confirm YES 🎉"; closeModal(); }, 1000);
     });
   </script>
 </body>
